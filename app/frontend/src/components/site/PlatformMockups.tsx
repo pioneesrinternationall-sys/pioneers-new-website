@@ -70,7 +70,7 @@ export const StrategyDashboard: React.FC<{ className?: string }> = ({ className 
           <span className="font-medium text-slate-300">{ar ? 'مؤشر الأداء المؤسسي' : 'Institutional performance index'}</span>
           <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 font-semibold text-emerald-300">+18%</span>
         </div>
-        <svg viewBox="0 0 100 42" preserveAspectRatio="none" className="h-16 w-full" dir="ltr">
+        <svg viewBox="0 0 100 42" preserveAspectRatio="none" className="h-16 w-full" style={{ direction: 'ltr' }}>
           <defs>
             <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#FD9D35" stopOpacity="0.35" />
