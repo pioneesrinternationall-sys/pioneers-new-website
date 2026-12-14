@@ -284,22 +284,22 @@ export const Accreditations: React.FC<{ tone?: 'white' | 'mist' }> = ({ tone = '
               : 'Accreditations, authorisations and partnerships with international bodies — plus cooperation agreements with certification bodies accredited by the International Accreditation Forum (IAF).'
           }
         />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-4">
           {accreditations.map((a, i) => (
             <Reveal key={a.id} delay={(i % 4) * 70}>
               <button
                 onClick={() => setOpen(a)}
-                className="card-lift group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-start"
+                className="card-lift group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-start sm:rounded-3xl"
               >
-                <span className="relative flex h-52 items-center justify-center overflow-hidden bg-[#EEF2F6] p-4">
+                <span className="relative flex h-32 items-center justify-center overflow-hidden bg-[#EEF2F6] p-3 sm:h-52 sm:p-4">
                   <img src={a.img} alt="" loading="lazy" className="max-h-full max-w-full rounded-md object-contain shadow-md transition-transform duration-500 group-hover:scale-[1.04]" />
                   <span className="absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#014068] opacity-0 transition-opacity group-hover:opacity-100">
                     <Expand className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </span>
-                <span className="flex-1 p-5">
-                  <span className="block font-display font-bold text-[#022B47]">{L(a.name, lang)}</span>
-                  <span className="mt-1 block text-sm text-slate-600">{L(a.role, lang)}</span>
+                <span className="flex-1 p-3.5 sm:p-5">
+                  <span className="block font-display text-sm font-bold leading-snug text-[#022B47] sm:text-base">{L(a.name, lang)}</span>
+                  <span className="mt-1 block text-xs text-slate-600 sm:text-sm">{L(a.role, lang)}</span>
                 </span>
               </button>
             </Reveal>
