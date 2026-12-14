@@ -1,0 +1,47 @@
+{
+    "title": "insights",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "title_en": {
+            "type": "string",
+            "description": "Article title in English"
+        },
+        "title_ar": {
+            "type": "string",
+            "description": "Article title in Arabic"
+        },
+        "content_en": {
+            "type": "string",
+            "description": "Article content in English"
+        },
+        "content_ar": {
+            "type": "string",
+            "description": "Article content in Arabic"
+        },
+        "category": {
+            "type": "string",
+            "description": "Article category"
+        },
+        "read_time": {
+            "type": "integer",
+            "description": "Estimated read time in minutes"
+        },
+        "image_url": {
+            "type": "string",
+            "description": "Article image URL"
+        },
+        "is_published": {
+            "type": "boolean",
+            "description": "Whether article is published"
+        }
+    },
+    "required": [
+        "id",
+        "title_en",
+        "category"
+    ]
+}

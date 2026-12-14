@@ -1,0 +1,44 @@
+{
+    "title": "contact_submissions",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "name": {
+            "type": "string",
+            "description": "Contact name"
+        },
+        "email": {
+            "type": "string",
+            "description": "Contact email"
+        },
+        "phone": {
+            "type": "string",
+            "description": "Contact phone"
+        },
+        "company": {
+            "type": "string",
+            "description": "Company name"
+        },
+        "service_interest": {
+            "type": "string",
+            "description": "Service they are interested in"
+        },
+        "message": {
+            "type": "string",
+            "description": "Contact message"
+        },
+        "status": {
+            "type": "string",
+            "description": "Submission status: new, contacted, resolved"
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "email",
+        "message"
+    ]
+}

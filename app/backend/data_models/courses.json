@@ -1,0 +1,59 @@
+{
+    "title": "courses",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "title_en": {
+            "type": "string",
+            "description": "Course title in English"
+        },
+        "title_ar": {
+            "type": "string",
+            "description": "Course title in Arabic"
+        },
+        "description_en": {
+            "type": "string",
+            "description": "Course description in English"
+        },
+        "description_ar": {
+            "type": "string",
+            "description": "Course description in Arabic"
+        },
+        "category": {
+            "type": "string",
+            "description": "Course category"
+        },
+        "duration": {
+            "type": "string",
+            "description": "Course duration"
+        },
+        "level": {
+            "type": "string",
+            "description": "Course level: beginner, intermediate, advanced"
+        },
+        "price": {
+            "type": "number",
+            "description": "Course price in USD"
+        },
+        "image_url": {
+            "type": "string",
+            "description": "Course image URL"
+        },
+        "instructor": {
+            "type": "string",
+            "description": "Instructor name"
+        },
+        "is_published": {
+            "type": "boolean",
+            "description": "Whether course is published"
+        }
+    },
+    "required": [
+        "id",
+        "title_en",
+        "category"
+    ]
+}

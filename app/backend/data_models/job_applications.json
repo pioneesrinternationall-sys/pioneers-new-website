@@ -1,0 +1,49 @@
+{
+    "title": "job_applications",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "user_id": {
+            "type": "string",
+            "description": "User ID"
+        },
+        "job_listing_id": {
+            "type": "integer",
+            "description": "Job listing ID"
+        },
+        "full_name": {
+            "type": "string",
+            "description": "Applicant full name"
+        },
+        "email": {
+            "type": "string",
+            "description": "Applicant email"
+        },
+        "phone": {
+            "type": "string",
+            "description": "Applicant phone"
+        },
+        "cover_letter": {
+            "type": "string",
+            "description": "Cover letter text"
+        },
+        "resume_url": {
+            "type": "string",
+            "description": "Resume file URL"
+        },
+        "status": {
+            "type": "string",
+            "description": "Application status: submitted, reviewed, shortlisted, rejected"
+        }
+    },
+    "required": [
+        "id",
+        "user_id",
+        "job_listing_id",
+        "full_name",
+        "email"
+    ]
+}

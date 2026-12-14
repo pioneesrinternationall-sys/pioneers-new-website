@@ -1,0 +1,31 @@
+{
+    "title": "course_enrollments",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "user_id": {
+            "type": "string",
+            "description": "User ID"
+        },
+        "course_id": {
+            "type": "integer",
+            "description": "Course ID"
+        },
+        "status": {
+            "type": "string",
+            "description": "Enrollment status: enrolled, completed, cancelled"
+        },
+        "progress": {
+            "type": "integer",
+            "description": "Progress percentage 0-100"
+        }
+    },
+    "required": [
+        "id",
+        "user_id",
+        "course_id"
+    ]
+}

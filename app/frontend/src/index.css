@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cairo:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════
+   Pioneers brand tokens — taken from the official logo
+   navy  #014068   orange #FD9D35
+   ════════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    --brand-navy: #014068;
+    --brand-navy-900: #022b47;
+    --brand-navy-950: #011d31;
+    --brand-orange: #fd9d35;
+    --brand-orange-600: #ef8616;
+    --brand-ink: #0b1f33;
+    --brand-mist: #f4f7fa;
+
+    /* shadcn tokens (kept for existing UI components) */
+    --background: 0 0% 100%;
+    --foreground: 208 64% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 208 64% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 208 64% 12%;
+    --primary: 31 98% 60%;
+    --primary-foreground: 205 98% 14%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 208 64% 12%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 40%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 208 64% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 31 98% 60%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-[#0b1f33] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  [dir='rtl'] body {
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(253, 157, 53, 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* RTL helpers kept from the original project */
+[dir='rtl'] .ms-2 { margin-right: 0.5rem; margin-left: 0; }
+[dir='ltr'] .ms-2 { margin-left: 0.5rem; margin-right: 0; }
+[dir='rtl'] .me-2 { margin-left: 0.5rem; margin-right: 0; }
+[dir='ltr'] .me-2 { margin-right: 0.5rem; margin-left: 0; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #eef2f6; }
+::-webkit-scrollbar-thumb { background: #b9c6d3; border-radius: 6px; border: 2px solid #eef2f6; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-navy); }
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Typography ─── */
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+[dir='rtl'] .font-display {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+[dir='rtl'] h1.font-display,
+[dir='rtl'] h2.font-display {
+  line-height: 1.35;
+}
+[dir='rtl'] .tracking-label,
+[dir='rtl'] .uppercase {
+  letter-spacing: 0 !important;
+}
+.tracking-label {
+  letter-spacing: 0.16em;
+}
+
+.text-orange-grad {
+  background: linear-gradient(95deg, #ffb460 0%, #fd9d35 45%, #ef8616 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── Backgrounds ─── */
+.bg-brand-hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 15%, rgba(253, 157, 53, 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 80% at 0% 100%, rgba(32, 120, 180, 0.28), transparent 60%),
+    linear-gradient(160deg, #023351 0%, #022b47 55%, #011d31 100%);
+}
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 60% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 70% at 60% 40%, #000 25%, transparent 75%);
+}
+.dot-pattern {
+  background-image: radial-gradient(rgba(1, 64, 104, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Rotating globe arcs (echo of the logo’s globe) */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 60s linear infinite; }
+.animate-spin-slower { animation: spin-slow 90s linear infinite reverse; }
+
+/* ─── Surfaces ─── */
+.card-lift {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s, border-color 0.3s;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -24px rgba(1, 64, 104, 0.35);
+}
+.glass-dark {
+  background: linear-gradient(180deg, rgba(10, 60, 96, 0.85), rgba(2, 35, 58, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ─── Motion ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-in { opacity: 1; transform: none; }
+
+.img-reveal { overflow: hidden; }
+.img-reveal img {
+  transform: scale(1.08);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-in.img-reveal img,
+.reveal-in .img-reveal img { transform: scale(1); }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-float-delayed { animation: float 7s ease-in-out 2s infinite; }
+
+.grow-bar { width: var(--w); animation: grow-bar 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes grow-bar { from { width: 0; } to { width: var(--w); } }
+.draw-line { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw-line 2.4s ease-out 0.4s forwards; }
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+
+/* ─── Client logo marquee ─── */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.marquee-track { animation: marquee linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee-mask:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+@media (min-width: 640px) {
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 0.75rem)); }
+  }
+}
+
+.logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #e3e9ef;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s, border-color 0.3s;
+}
+.logo-tile img {
+  filter: grayscale(1);
+  opacity: 0.72;
+  transition: filter 0.45s, opacity 0.45s, transform 0.45s;
+}
+.logo-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(253, 157, 53, 0.55);
+  box-shadow: 0 16px 34px -18px rgba(1, 64, 104, 0.45);
+}
+.logo-tile-color img,
+.logo-tile:hover img,
+.logo-tile:focus-within img {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.04);
+}
+@media (hover: none) {
+  .logo-tile img { filter: none; opacity: 1; }
+}
+
+/* Lightbox */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fade-in 0.25s ease-out both; }
+.animate-zoom-in { animation: zoom-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .img-reveal img { transform: none; transition: none; }
+  .marquee-track, .animate-float, .animate-float-delayed, .animate-spin-slow, .animate-spin-slower,
+  .grow-bar, .draw-line, .animate-fade-in, .animate-zoom-in { animation: none !important; }
+  .draw-line { stroke-dashoffset: 0; }
+}

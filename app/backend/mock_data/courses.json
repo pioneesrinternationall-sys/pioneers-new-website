@@ -1,0 +1,74 @@
+[
+    {
+        "title_en": "ISO 9001:2015 Quality Management Systems",
+        "title_ar": "أنظمة إدارة الجودة ISO 9001:2015",
+        "description_en": "Comprehensive training on implementing and maintaining ISO 9001:2015 Quality Management Systems. Learn the requirements, documentation, and audit processes.",
+        "description_ar": "تدريب شامل على تطبيق وصيانة أنظمة إدارة الجودة ISO 9001:2015. تعلم المتطلبات والتوثيق وعمليات التدقيق.",
+        "category": "ISO Certification",
+        "duration": "5 days",
+        "level": "intermediate",
+        "price": 1200,
+        "instructor": "Dr. Ahmad Al-Rashid",
+        "is_published": true
+    },
+    {
+        "title_en": "ESG Reporting & Sustainability Frameworks",
+        "title_ar": "تقارير ESG وأطر الاستدامة",
+        "description_en": "Master ESG reporting standards including GRI, SASB, and TCFD frameworks. Learn to create comprehensive sustainability reports aligned with international standards.",
+        "description_ar": "إتقان معايير تقارير ESG بما في ذلك أطر GRI وSASB وTCFD. تعلم إنشاء تقارير استدامة شاملة متوافقة مع المعايير الدولية.",
+        "category": "ESG Advisory",
+        "duration": "3 days",
+        "level": "advanced",
+        "price": 950,
+        "instructor": "Sara Al-Khatib",
+        "is_published": true
+    },
+    {
+        "title_en": "Corporate Governance Best Practices",
+        "title_ar": "أفضل ممارسات حوكمة الشركات",
+        "description_en": "Learn the principles of effective corporate governance, board management, risk oversight, and compliance frameworks for organizations in the MENA region.",
+        "description_ar": "تعلم مبادئ الحوكمة المؤسسية الفعالة وإدارة مجلس الإدارة والرقابة على المخاطر وأطر الامتثال للمؤسسات في منطقة الشرق الأوسط.",
+        "category": "Corporate Governance",
+        "duration": "4 days",
+        "level": "advanced",
+        "price": 1500,
+        "instructor": "Prof. Khalid Mansour",
+        "is_published": true
+    },
+    {
+        "title_en": "Digital Transformation Strategy",
+        "title_ar": "استراتيجية التحول الرقمي",
+        "description_en": "Develop a comprehensive digital transformation roadmap for your organization. Covers technology assessment, change management, and implementation planning.",
+        "description_ar": "تطوير خارطة طريق شاملة للتحول الرقمي لمؤسستك. يغطي تقييم التكنولوجيا وإدارة التغيير وتخطيط التنفيذ.",
+        "category": "Digital Transformation",
+        "duration": "3 days",
+        "level": "intermediate",
+        "price": 1100,
+        "instructor": "Eng. Omar Haddad",
+        "is_published": true
+    },
+    {
+        "title_en": "AI for Business Leaders",
+        "title_ar": "الذكاء الاصطناعي لقادة الأعمال",
+        "description_en": "Understand AI capabilities, implementation strategies, and ROI measurement for business leaders. No technical background required.",
+        "description_ar": "فهم قدرات الذكاء الاصطناعي واستراتيجيات التنفيذ وقياس العائد على الاستثمار لقادة الأعمال. لا يتطلب خلفية تقنية.",
+        "category": "AI Solutions",
+        "duration": "2 days",
+        "level": "beginner",
+        "price": 800,
+        "instructor": "Dr. Lina Nasser",
+        "is_published": true
+    },
+    {
+        "title_en": "Internal Audit & Compliance",
+        "title_ar": "التدقيق الداخلي والامتثال",
+        "description_en": "Master internal audit techniques, compliance monitoring, and risk-based auditing approaches aligned with IIA standards.",
+        "description_ar": "إتقان تقنيات التدقيق الداخلي ومراقبة الامتثال ومناهج التدقيق القائمة على المخاطر المتوافقة مع معايير IIA.",
+        "category": "ISO Certification",
+        "duration": "4 days",
+        "level": "intermediate",
+        "price": 1050,
+        "instructor": "Dr. Ahmad Al-Rashid",
+        "is_published": true
+    }
+]

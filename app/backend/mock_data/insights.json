@@ -1,0 +1,38 @@
+[
+    {
+        "title_en": "The Future of ESG in the MENA Region",
+        "title_ar": "مستقبل ESG في منطقة الشرق الأوسط وشمال أفريقيا",
+        "content_en": "As global sustainability standards evolve, MENA organizations face unique challenges and opportunities in ESG adoption. This article explores the regulatory landscape, investor expectations, and practical steps for implementation.",
+        "content_ar": "مع تطور معايير الاستدامة العالمية، تواجه مؤسسات منطقة الشرق الأوسط وشمال أفريقيا تحديات وفرصاً فريدة في تبني ESG.",
+        "category": "ESG Advisory",
+        "read_time": 8,
+        "is_published": true
+    },
+    {
+        "title_en": "AI-Driven Corporate Governance: A New Era",
+        "title_ar": "حوكمة الشركات المدعومة بالذكاء الاصطناعي: عصر جديد",
+        "content_en": "Artificial intelligence is transforming how boards make decisions, monitor risks, and ensure compliance. Learn how leading organizations are leveraging AI for better governance outcomes.",
+        "content_ar": "يعمل الذكاء الاصطناعي على تحويل كيفية اتخاذ مجالس الإدارة للقرارات ومراقبة المخاطر وضمان الامتثال.",
+        "category": "Corporate Governance",
+        "read_time": 6,
+        "is_published": true
+    },
+    {
+        "title_en": "ISO Certification: Your Competitive Advantage in 2025",
+        "title_ar": "شهادة ISO: ميزتك التنافسية في 2025",
+        "content_en": "In an increasingly competitive market, ISO certification provides organizations with credibility, operational excellence, and access to new markets. Discover the latest trends in ISO standards.",
+        "content_ar": "في سوق تنافسي بشكل متزايد، توفر شهادة ISO للمؤسسات المصداقية والتميز التشغيلي والوصول إلى أسواق جديدة.",
+        "category": "ISO Certification",
+        "read_time": 5,
+        "is_published": true
+    },
+    {
+        "title_en": "Digital Transformation Roadmap for SMEs",
+        "title_ar": "خارطة طريق التحول الرقمي للشركات الصغيرة والمتوسطة",
+        "content_en": "Small and medium enterprises can achieve digital transformation without massive budgets. This guide provides a practical, phased approach to digitizing operations and improving customer experience.",
+        "content_ar": "يمكن للشركات الصغيرة والمتوسطة تحقيق التحول الرقمي دون ميزانيات ضخمة. يقدم هذا الدليل نهجاً عملياً ومرحلياً لرقمنة العمليات.",
+        "category": "Digital Transformation",
+        "read_time": 7,
+        "is_published": true
+    }
+]

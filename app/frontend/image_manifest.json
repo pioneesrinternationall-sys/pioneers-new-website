@@ -1,0 +1,33 @@
+{
+  "message": "4 completed, 0 still generating.",
+  "results": [
+    {
+      "status": "success",
+      "filename": "hero-consulting-team-office.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1346505/2026-06-15/qtfnqoacaiaq/hero-consulting-team-office.png",
+      "path": "assets/images/hero-consulting-team-office.png",
+      "absolute_path": "/workspace/assets/images/hero-consulting-team-office.png"
+    },
+    {
+      "status": "success",
+      "filename": "about-corporate-building.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1346505/2026-06-15/qtfnq3acaiaa/about-corporate-building.png",
+      "path": "assets/images/about-corporate-building.png",
+      "absolute_path": "/workspace/assets/images/about-corporate-building.png"
+    },
+    {
+      "status": "success",
+      "filename": "services-abstract-pattern.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1346505/2026-06-15/qtfnrhycah7a/services-abstract-pattern.png",
+      "path": "assets/images/services-abstract-pattern.png",
+      "absolute_path": "/workspace/assets/images/services-abstract-pattern.png"
+    },
+    {
+      "status": "success",
+      "filename": "academy-training-session.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1346505/2026-06-15/qtfnruqcaiba/academy-training-session.png",
+      "path": "assets/images/academy-training-session.png",
+      "absolute_path": "/workspace/assets/images/academy-training-session.png"
+    }
+  ]
+}

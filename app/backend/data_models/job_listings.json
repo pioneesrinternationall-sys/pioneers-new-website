@@ -1,0 +1,55 @@
+{
+    "title": "job_listings",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "title_en": {
+            "type": "string",
+            "description": "Job title in English"
+        },
+        "title_ar": {
+            "type": "string",
+            "description": "Job title in Arabic"
+        },
+        "department": {
+            "type": "string",
+            "description": "Department"
+        },
+        "location": {
+            "type": "string",
+            "description": "Job location"
+        },
+        "type": {
+            "type": "string",
+            "description": "Job type: full-time, part-time, contract"
+        },
+        "description_en": {
+            "type": "string",
+            "description": "Job description in English"
+        },
+        "description_ar": {
+            "type": "string",
+            "description": "Job description in Arabic"
+        },
+        "requirements_en": {
+            "type": "string",
+            "description": "Requirements in English"
+        },
+        "requirements_ar": {
+            "type": "string",
+            "description": "Requirements in Arabic"
+        },
+        "is_active": {
+            "type": "boolean",
+            "description": "Whether job listing is active"
+        }
+    },
+    "required": [
+        "id",
+        "title_en",
+        "department"
+    ]
+}

@@ -1,0 +1,63 @@
+{
+    "title": "case_studies",
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer",
+            "description": "Primary key, auto-increment"
+        },
+        "title_en": {
+            "type": "string",
+            "description": "Case study title in English"
+        },
+        "title_ar": {
+            "type": "string",
+            "description": "Case study title in Arabic"
+        },
+        "client_name": {
+            "type": "string",
+            "description": "Client name"
+        },
+        "sector": {
+            "type": "string",
+            "description": "Industry sector"
+        },
+        "challenge_en": {
+            "type": "string",
+            "description": "Challenge description in English"
+        },
+        "challenge_ar": {
+            "type": "string",
+            "description": "Challenge description in Arabic"
+        },
+        "solution_en": {
+            "type": "string",
+            "description": "Solution description in English"
+        },
+        "solution_ar": {
+            "type": "string",
+            "description": "Solution description in Arabic"
+        },
+        "results_en": {
+            "type": "string",
+            "description": "Results description in English"
+        },
+        "results_ar": {
+            "type": "string",
+            "description": "Results description in Arabic"
+        },
+        "image_url": {
+            "type": "string",
+            "description": "Case study image URL"
+        },
+        "is_published": {
+            "type": "boolean",
+            "description": "Whether case study is published"
+        }
+    },
+    "required": [
+        "id",
+        "title_en",
+        "sector"
+    ]
+}
