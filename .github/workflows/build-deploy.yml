@@ -1,0 +1,68 @@
+name: Build website
+
+# Builds the site on every change to main and publishes the ready-to-serve
+# files to the "deploy" branch. cPanel (Git Version Control) pulls that branch
+# and copies it into public_html using .cpanel.yml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Type check (report only)
+        continue-on-error: true
+        run: pnpm exec tsc -p tsconfig.app.json --noEmit
+
+      - name: Build
+        run: pnpm build
+
+      - name: Prepare deploy folder
+        run: |
+          mkdir -p ../../out/site
+          cp -R dist/. ../../out/site/
+          cp public/.htaccess ../../out/site/.htaccess
+          cp ../../deploy/.cpanel.yml ../../out/.cpanel.yml
+          ls -la ../../out ../../out/site
+
+      - name: Save build as a downloadable zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-build
+          path: out/site
+          include-hidden-files: true
+
+      - name: Publish to deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./out
+          enable_jekyll: true
+          commit_message: "Build from ${{ github.sha }}"

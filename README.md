@@ -12,3 +12,9 @@ pnpm install
 pnpm dev      # development server
 pnpm build    # production build in dist/
 ```
+
+## Hosting (cPanel)
+- Every push to `main` runs `.github/workflows/build-deploy.yml`, which builds the site and publishes the ready files to the `deploy` branch (also downloadable as the `website-build` artifact of the run).
+- On cPanel, **Git Version Control** has a clone of the `deploy` branch. *Update from Remote* then *Deploy HEAD Commit* copies `site/` into `public_html` (see `.cpanel.yml`).
+- `contact.php` emails the contact form to info@pioneersint.com and keeps a copy in `~/contact-submissions.csv` (outside `public_html`).
+- After the SSL certificate is active, enable the HTTPS redirect lines in `public/.htaccess`.

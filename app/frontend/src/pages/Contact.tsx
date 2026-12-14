@@ -3,7 +3,6 @@ import { Mail, MapPin, Phone, MessageCircle, Send, CheckCircle2, Clock } from 'l
 import { toast } from 'sonner';
 import Layout from '@/components/Layout';
 import { useI18n } from '@/lib/i18n';
-import { client } from '@/lib/api';
 import { company, L } from '@/data/company';
 import { serviceGroups } from '@/data/services';
 import { Reveal } from '@/components/site/primitives';
@@ -32,6 +31,7 @@ const Contact: React.FC = () => {
   const [form, setForm] = useState(empty);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
@@ -39,7 +39,13 @@ const Contact: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await client.entities.contact_submissions.create({ data: { ...form, status: 'new' } });
+      const res = await fetch('/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, website: honeypot, lang }),
+      });
+      const out = await res.json().catch(() => ({ ok: false }));
+      if (!res.ok || !out.ok) throw new Error('send failed');
       setSubmitted(true);
       track('generate_lead', { form: 'contact', service: form.service_interest });
       setForm(empty);
@@ -126,6 +132,11 @@ const Contact: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+                  {/* Spam trap: hidden from people, often filled in by bots */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label htmlFor="website">Website</label>
+                    <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                  </div>
                   <div className="sm:col-span-2">
                     <h2 className="font-display text-2xl font-bold text-[#022B47]">{ar ? 'أرسل لنا رسالة' : 'Send us a message'}</h2>
                   </div>
