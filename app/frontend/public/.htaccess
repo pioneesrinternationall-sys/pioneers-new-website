@@ -1,5 +1,8 @@
 DirectoryIndex index.html
 Options -Indexes
+# Page addresses such as /clients and /projects share a name with image folders;
+# do not add a trailing slash to them, let the app handle them instead.
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -13,7 +16,6 @@ Options -Indexes
   # Single-page app: send every address that is not a real file to index.html
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
 </IfModule>
 
