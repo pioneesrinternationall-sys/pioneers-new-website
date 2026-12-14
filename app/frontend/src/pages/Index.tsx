@@ -67,10 +67,21 @@ const Index: React.FC = () => {
           </div>
 
           {/* Real handover photographs */}
-          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-4 lg:max-w-none">
-            <HeroPhoto src="/projects/medline-iso9001-1.webp" alt={ar ? 'تسليم شهادة ISO 9001 لميدلاين' : 'ISO 9001 certificate handover at Medline'} className="row-span-2 aspect-[3/4.4]" />
+          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-3 sm:gap-4 lg:max-w-none">
+            <HeroPhoto src="/projects/medline-iso9001-1.webp" alt={ar ? 'تسليم شهادة ISO 9001 لميدلاين' : 'ISO 9001 certificate handover at Medline'} className="row-span-2 h-full" />
             <HeroPhoto src="/projects/education-centre-2.webp" alt={ar ? 'تسليم شهادة في مركز تعليمي' : 'Certificate handover at an education centre'} className="aspect-[4/4.4]" delay={120} />
             <HeroPhoto src="/projects/panorama-agreement.webp" alt={ar ? 'شراكة مع مطابع بانوراما' : 'Partnership with Panorama Printing Press'} className="aspect-[4/4.4]" delay={220} />
+            {/* Phones: the two highlights sit under the photos instead of floating over them */}
+            <Reveal delay={320} className="col-span-2 mt-1 grid grid-cols-2 gap-3 sm:hidden">
+              <div className="flex items-center gap-2.5 rounded-2xl bg-[#014068] px-3.5 py-3 ring-1 ring-white/10">
+                <Award className="h-5 w-5 shrink-0 text-[#FFB460]" aria-hidden="true" />
+                <span className="font-display text-sm font-bold leading-tight text-white">{ar ? '+120 شركة' : '120+ companies'}</span>
+              </div>
+              <div className="flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-3">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-[#EF8616]" aria-hidden="true" />
+                <span className="font-display text-sm font-bold leading-tight text-[#022B47]">{ar ? 'تغطية 90% من معايير ISO' : '90% of ISO standards'}</span>
+              </div>
+            </Reveal>
             <Reveal delay={420} className="absolute -bottom-8 start-[-1.5rem] hidden sm:block">
               <div className="animate-float flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-2xl">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FD9D35] text-[#022B47]">

@@ -112,12 +112,12 @@ const ProjectGallery: React.FC<{ featuredOnly?: boolean; showFilters?: boolean }
         </div>
       )}
 
-      <div className={featuredOnly ? 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : 'columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5'}>
+      <div className={featuredOnly ? 'grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3' : 'columns-2 gap-3 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5'}>
         {items.map((p, i) => (
           <Reveal key={p.slug} as="figure" delay={(i % 3) * 80} className="break-inside-avoid">
             <button
               onClick={() => setLightbox(i)}
-              className="img-reveal group relative block w-full overflow-hidden rounded-2xl bg-[#E8EEF4] text-start"
+              className="img-reveal group relative block w-full overflow-hidden rounded-xl bg-[#E8EEF4] text-start sm:rounded-2xl"
               aria-label={`${p.client ? L(p.client, lang) + ' — ' : ''}${L(p.caption, lang)}`}
             >
               <img
@@ -127,15 +127,15 @@ const ProjectGallery: React.FC<{ featuredOnly?: boolean; showFilters?: boolean }
                 height={p.h}
                 loading="lazy"
                 decoding="async"
-                className={`w-full transition-transform duration-700 group-hover:!scale-[1.04] ${featuredOnly ? 'aspect-[4/3.4] object-cover' : 'h-auto'}`}
+                className={`w-full transition-transform duration-700 group-hover:!scale-[1.04] ${featuredOnly ? 'aspect-[3/4] object-cover sm:aspect-[4/3.4]' : 'h-auto'}`}
               />
               <span className="absolute inset-0 bg-gradient-to-t from-[#011D31]/90 via-[#011D31]/10 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
               <span className="absolute end-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#014068] opacity-0 transition-opacity group-hover:opacity-100">
                 <Expand className="h-4 w-4" />
               </span>
-              <span className="absolute inset-x-0 bottom-0 block p-5">
-                {p.client && <span className="block text-xs font-semibold uppercase tracking-label text-[#FFB460]">{L(p.client, lang)}</span>}
-                <span className="mt-1 block text-[15px] font-medium text-white">{L(p.caption, lang)}</span>
+              <span className="absolute inset-x-0 bottom-0 block p-3 sm:p-5">
+                {p.client && <span className="block text-[10px] font-semibold uppercase tracking-label text-[#FFB460] sm:text-xs">{L(p.client, lang)}</span>}
+                <span className="mt-1 block text-xs font-medium leading-snug text-white sm:text-[15px]">{L(p.caption, lang)}</span>
               </span>
             </button>
           </Reveal>

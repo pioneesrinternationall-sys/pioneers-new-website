@@ -21,14 +21,14 @@ export const StatsBand: React.FC<{ overlap?: boolean }> = ({ overlap = true }) =
   ];
   return (
     <section className={`relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${overlap ? '-mt-16' : ''}`}>
-      <div className="grid gap-px overflow-hidden rounded-3xl border border-slate-200/70 bg-slate-200/70 shadow-[0_30px_80px_-40px_rgba(1,64,104,0.45)] sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-3xl border border-slate-200/70 bg-slate-200/70 shadow-[0_30px_80px_-40px_rgba(1,64,104,0.45)] grid-cols-2 lg:grid-cols-4">
         {items.map((it, i) => {
           const Icon = it.icon;
           return (
-            <Reveal key={i} delay={i * 90} className="relative bg-white p-7 sm:p-8">
-              <Icon className="mb-5 h-6 w-6 text-[#FD9D35]" aria-hidden="true" />
-              <div className="font-display text-3xl font-extrabold text-[#014068] sm:text-[2.1rem]">{it.big}</div>
-              <div className="mt-2 text-[15px] text-slate-500">{it.label}</div>
+            <Reveal key={i} delay={i * 90} className="relative bg-white p-5 sm:p-8">
+              <Icon className="mb-3 h-5 w-5 text-[#FD9D35] sm:mb-5 sm:h-6 sm:w-6" aria-hidden="true" />
+              <div className="font-display text-2xl font-extrabold text-[#014068] sm:text-[2.1rem]">{it.big}</div>
+              <div className="mt-1.5 text-[13px] leading-snug text-slate-500 sm:mt-2 sm:text-[15px]">{it.label}</div>
             </Reveal>
           );
         })}
