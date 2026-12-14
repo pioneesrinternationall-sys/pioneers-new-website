@@ -15,7 +15,7 @@ export const StatsBand: React.FC<{ overlap?: boolean }> = ({ overlap = true }) =
   const ar = lang === 'ar';
   const items = [
     { icon: Users2, big: <CountUp value="120+" />, label: ar ? 'شركة ومؤسسة خدمناها' : 'Companies served' },
-    { icon: Award, big: <CountUp value={certificatesHeadline} />, label: ar ? 'شهادة حققها عملاؤنا منذ 2024' : 'certificates achieved by clients since 2024' },
+    { icon: Award, big: <CountUp value={certificatesHeadline} />, label: ar ? 'شهادة حققها عملاؤنا منذ 2023' : 'certificates achieved by clients since 2023' },
     { icon: Globe2, big: <CountUp value={String(countries.length)} />, label: ar ? 'دول في الشرق الأوسط وأوروبا' : 'countries across the Middle East & Europe' },
     { icon: Layers, big: <CountUp value="30+" />, label: ar ? 'عاماً من خبرة المؤسس' : 'years of founder leadership experience' },
   ];

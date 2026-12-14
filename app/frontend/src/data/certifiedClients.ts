@@ -375,12 +375,13 @@ export const standardCounts = Object.entries(
   certifiedClients.flatMap((c) => c.standards).reduce<Record<string, number>>((m, s) => ((m[s] = (m[s] || 0) + 1), m), {})
 ).sort((a, b) => b[1] - a[1]);
 
-/** Certification activity by year (2024 and 2025 are approximate figures provided by Pioneers; 2026 is the detailed list above). */
+/** Certification activity by year (2023–2025 are approximate figures provided by Pioneers; 2026 is the detailed list above). */
 export const yearly: { year: string; companies: number; certificates: number; approx?: boolean }[] = [
+  { year: '2023', companies: 20, certificates: 27, approx: true },
   { year: '2024', companies: 30, certificates: 40, approx: true },
   { year: '2025', companies: 33, certificates: 50, approx: true },
   { year: '2026', companies: certifiedClients.length, certificates: totalCertificates },
 ];
-export const certificatesSince2024 = yearly.reduce((n, y) => n + y.certificates, 0);
-/** Rounded down to the nearest 10 for headline use ("160+"). */
-export const certificatesHeadline = `${Math.floor(certificatesSince2024 / 10) * 10}+`;
+export const certificatesSince2023 = yearly.reduce((n, y) => n + y.certificates, 0);
+/** Rounded down to the nearest 10 for headline use ("190+"). */
+export const certificatesHeadline = `${Math.floor(certificatesSince2023 / 10) * 10}+`;

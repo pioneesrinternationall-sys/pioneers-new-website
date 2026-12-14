@@ -441,7 +441,7 @@ export const CertifiedClients: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={ar ? 'سجل الشهادات' : 'Certification record'}
-          title={ar ? `${certificatesHeadline} شهادة منذ 2024` : `${certificatesHeadline} certificates since 2024`}
+          title={ar ? `${certificatesHeadline} شهادة منذ 2023` : `${certificatesHeadline} certificates since 2023`}
           desc={
             ar
               ? 'نمو مستمر عاماً بعد عام في عدد المؤسسات التي حصلت على شهادات أنظمة الإدارة بدعم من رواد الفكر.'
@@ -449,7 +449,7 @@ export const CertifiedClients: React.FC = () => {
           }
         />
 
-        <Reveal className="mx-auto mt-12 grid max-w-4xl grid-cols-3 items-end gap-4 sm:gap-8">
+        <Reveal className="mx-auto mt-12 grid max-w-4xl grid-cols-4 items-end gap-3 sm:gap-8">
           {yearly.map((y) => {
             const maxC = Math.max(...yearly.map((x) => x.certificates));
             return (
@@ -466,7 +466,7 @@ export const CertifiedClients: React.FC = () => {
                   />
                 </div>
                 <div className="mt-3 font-display text-lg font-bold text-[#022B47]">{y.year}</div>
-                <div className="text-sm text-slate-500">
+                <div className="text-xs text-slate-500 sm:text-sm">
                   {y.approx ? '~' : ''}
                   {y.companies} {ar ? 'مؤسسة' : 'organisations'}
                 </div>
@@ -474,7 +474,7 @@ export const CertifiedClients: React.FC = () => {
             );
           })}
         </Reveal>
-        <p className="mt-4 text-center text-xs text-slate-400">{ar ? 'أرقام 2024 و2025 تقريبية.' : '2024 and 2025 figures are approximate.'}</p>
+        <p className="mt-4 text-center text-xs text-slate-400">{ar ? 'أرقام 2023 و2024 و2025 تقريبية.' : '2023, 2024 and 2025 figures are approximate.'}</p>
 
         <Reveal className="mt-16 text-center">
           <h3 className="font-display text-2xl font-bold text-[#022B47] sm:text-3xl">

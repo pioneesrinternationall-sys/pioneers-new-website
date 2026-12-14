@@ -7,7 +7,7 @@ import type { Bi } from './company';
 export const profileUrl = '/downloads/Pioneers-Company-Profile.pdf';
 
 export const foundation = {
-  year: '2023',
+  year: '2022',
   where: { en: 'Jordan and the United Kingdom', ar: 'الأردن والمملكة المتحدة' } as Bi,
   founder: { en: 'Dr. Wael Alkhatib', ar: 'د. وائل الخطيب' } as Bi,
   founderTitle: { en: 'Founder & CEO · Doctor of Business Administration', ar: 'المؤسس والرئيس التنفيذي · دكتوراه في إدارة الأعمال' } as Bi,
@@ -21,8 +21,8 @@ export const slogan: Bi = {
 
 export const companyStory = {
   company: {
-    en: 'Pioneers International Thought for Business Consulting (Pioneers Consulting) was founded in 2023 in Jordan and the United Kingdom. Young in formal establishment, it is built on more than three decades of expertise in business consulting, management and quality assurance — created to fill a clear gap in the Arab and international market: consultancy that combines deep regional knowledge with adherence to globally recognised standards.',
-    ar: 'تأسست رواد الفكر الدولية لاستشارات الأعمال عام 2023 في الأردن والمملكة المتحدة. ورغم حداثة تأسيسها الرسمي، فهي قائمة على أكثر من ثلاثة عقود من الخبرة في استشارات الأعمال والإدارة وضمان الجودة، وجاءت لتسد فجوة واضحة في السوق العربي والدولي: استشارات تجمع المعرفة العميقة بالمنطقة مع الالتزام بالمعايير المعترف بها عالمياً.',
+    en: 'Pioneers International Thought for Business Consulting (Pioneers Consulting) was founded in 2022 in Jordan and the United Kingdom. Young in formal establishment, it is built on more than three decades of expertise in business consulting, management and quality assurance — created to fill a clear gap in the Arab and international market: consultancy that combines deep regional knowledge with adherence to globally recognised standards.',
+    ar: 'تأسست رواد الفكر الدولية لاستشارات الأعمال عام 2022 في الأردن والمملكة المتحدة. ورغم حداثة تأسيسها الرسمي، فهي قائمة على أكثر من ثلاثة عقود من الخبرة في استشارات الأعمال والإدارة وضمان الجودة، وجاءت لتسد فجوة واضحة في السوق العربي والدولي: استشارات تجمع المعرفة العميقة بالمنطقة مع الالتزام بالمعايير المعترف بها عالمياً.',
   } as Bi,
   context: {
     en: 'As markets become more interconnected, regulation more complex and competition fiercer, organisations need partners who bring clarity, efficiency and strategic foresight. Pioneers serves businesses across the Middle East and Europe with a comprehensive suite of services that help them grow sustainably and build long-term resilience.',
@@ -70,8 +70,9 @@ export const coreValues: { t: Bi; d: Bi }[] = [
 ];
 
 export const timeline: { year: string; t: Bi }[] = [
-  { year: '2023', t: { en: 'Official foundation in Jordan and the United Kingdom, with immediate expansion into Iraq, Libya, Lebanon, Saudi Arabia, Palestine and Hungary.', ar: 'التأسيس الرسمي في الأردن والمملكة المتحدة، والتوسع الفوري إلى العراق وليبيا ولبنان والسعودية وفلسطين والمجر.' } },
+  { year: '2022', t: { en: 'Official foundation in Jordan and the United Kingdom, with immediate expansion into Iraq, Libya, Lebanon, Saudi Arabia, Palestine and Hungary.', ar: 'التأسيس الرسمي في الأردن والمملكة المتحدة، والتوسع الفوري إلى العراق وليبيا ولبنان والسعودية وفلسطين والمجر.' } },
   { year: '2023', t: { en: 'Accreditation by the American Accreditation Association (AAA) and recognition as a Registered Training Provider by Exemplar Global.', ar: 'الاعتماد من الجمعية الأمريكية للاعتماد (AAA)، والاعتراف كمزوّد تدريب مسجّل لدى Exemplar Global.' } },
+  { year: '2023', t: { en: 'First full year of certification work: 20 organisations supported to 27 management-system certificates.', ar: 'أول عام كامل من أعمال الشهادات: دعم 20 مؤسسة للحصول على 27 شهادة أنظمة إدارة.' } },
   { year: '2024', t: { en: 'Cooperation agreements with multiple ISO certification bodies accredited by the International Accreditation Forum (IAF), supporting market development, client coordination and certification readiness.', ar: 'توقيع اتفاقيات تعاون مع عدة جهات منح شهادات أيزو معتمدة من المنتدى الدولي للاعتماد (IAF)، لدعم تطوير السوق وتنسيق العملاء والجاهزية للشهادات.' } },
   { year: '2024', t: { en: 'ISO consultations delivered across sectors — ISO 9001, 21001, 22000, 45001, GMP, GLP and more — to clients across the Middle East.', ar: 'تقديم استشارات الأيزو لقطاعات متعددة: ISO 9001 و21001 و22000 و45001 وGMP وGLP وغيرها، لعملاء في أنحاء الشرق الأوسط.' } },
   { year: '2025', t: { en: 'Stronger regional presence, success stories showcased at international exhibitions, and expanded global partnerships including AEBA.', ar: 'تعزيز الحضور الإقليمي، وعرض قصص النجاح في معارض دولية، وتوسيع الشراكات العالمية ومنها AEBA.' } },
