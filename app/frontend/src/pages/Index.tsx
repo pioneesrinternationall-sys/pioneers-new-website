@@ -77,8 +77,8 @@ const Index: React.FC = () => {
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block font-display text-[15px] font-bold text-[#022B47]" dir="ltr">ISO 9001 · ISO 45001</span>
-                  <span className="block text-xs text-slate-500">{ar ? 'شهادات سُلّمت لعملائنا' : 'Certificates delivered to clients'}</span>
+                  <span className="block font-display text-[15px] font-bold text-[#022B47]">{ar ? 'تغطية 90% من معايير ISO' : '90% of ISO standards covered'}</span>
+                  <span className="block text-xs text-slate-500">{ar ? 'بفريق داخلي من 9 مستشارين' : 'By our in-house team of 9 consultants'}</span>
                 </span>
               </div>
             </Reveal>
