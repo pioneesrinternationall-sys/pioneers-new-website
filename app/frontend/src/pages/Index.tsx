@@ -69,7 +69,7 @@ const Index: React.FC = () => {
           {/* Real handover photographs */}
           <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-4 lg:max-w-none">
             <HeroPhoto src="/projects/medline-iso9001-1.webp" alt={ar ? 'تسليم شهادة ISO 9001 لميدلاين' : 'ISO 9001 certificate handover at Medline'} className="row-span-2 aspect-[3/4.4]" />
-            <HeroPhoto src="/projects/alarabia-iso45001.webp" alt={ar ? 'تسليم شهادة ISO 45001 للشركة العربية' : 'ISO 45001 certificate handover at Alarabia Company'} className="aspect-[4/4.4]" delay={120} />
+            <HeroPhoto src="/projects/education-centre-2.webp" alt={ar ? 'تسليم شهادة في مركز تعليمي' : 'Certificate handover at an education centre'} className="aspect-[4/4.4]" delay={120} />
             <HeroPhoto src="/projects/panorama-agreement.webp" alt={ar ? 'شراكة مع مطابع بانوراما' : 'Partnership with Panorama Printing Press'} className="aspect-[4/4.4]" delay={220} />
             <Reveal delay={420} className="absolute -bottom-8 start-[-1.5rem] hidden sm:block">
               <div className="animate-float flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-2xl">
@@ -82,7 +82,7 @@ const Index: React.FC = () => {
                 </span>
               </div>
             </Reveal>
-            <Reveal delay={520} className="absolute -top-6 end-[-1rem] hidden sm:block">
+            <Reveal delay={520} className="absolute -top-20 end-0 hidden sm:block">
               <div className="animate-float-delayed flex items-center gap-3 rounded-2xl bg-[#014068] px-5 py-4 shadow-2xl">
                 <Award className="h-5 w-5 text-[#FFB460]" aria-hidden="true" />
                 <span className="font-display text-[15px] font-bold text-white">{ar ? '+120 شركة' : '120+ companies'}</span>
