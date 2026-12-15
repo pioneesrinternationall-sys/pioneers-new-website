@@ -12,6 +12,13 @@ export const company = {
   phoneHref: 'tel:+962781595846',
   whatsappHref: 'https://wa.me/962781595846',
   email: 'info@pioneersint.com',
+  /** Department inboxes, shown on the Contact page. */
+  departments: [
+    { name: { en: 'General enquiries', ar: 'الاستفسارات العامة' } as Bi, email: 'info@pioneersint.com' },
+    { name: { en: 'Office of the CEO', ar: 'مكتب المدير التنفيذي' } as Bi, email: 'ceo@pioneersint.com' },
+    { name: { en: 'Administration', ar: 'الإدارة' } as Bi, email: 'admin@pioneersint.com' },
+    { name: { en: 'Accounting & finance', ar: 'المحاسبة والمالية' } as Bi, email: 'accounting@pioneersint.com' },
+  ],
   address: {
     en: 'Kalboneh Commercial Center, 4th Floor, Office 7, Wadi Saqra St., Amman, Jordan',
     ar: 'عمّان – وادي صقر، مجمع كلبونة التجاري، الطابق الرابع، مكتب 7',

@@ -59,7 +59,6 @@ const Contact: React.FC = () => {
   const channels = [
     { icon: MessageCircle, label: ar ? 'واتساب' : 'WhatsApp', value: company.phoneDisplay, href: company.whatsappHref, ltr: true, accent: true },
     { icon: Phone, label: ar ? 'الهاتف' : 'Telephone', value: company.phoneDisplay, href: company.phoneHref, ltr: true },
-    { icon: Mail, label: ar ? 'البريد الإلكتروني' : 'Email', value: company.email, href: `mailto:${company.email}` },
     { icon: MapPin, label: ar ? 'العنوان' : 'Office', value: L(company.address, lang), href: company.mapHref },
   ];
 
@@ -108,6 +107,26 @@ const Contact: React.FC = () => {
                 </span>
               </a>
             ))}
+            <div className="rounded-3xl border border-slate-200 bg-white p-6">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#014068] text-white">
+                  <Mail className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <span className="block text-xs font-semibold uppercase tracking-label text-slate-500">{ar ? 'البريد الإلكتروني للأقسام' : 'Department emails'}</span>
+              </div>
+              <ul className="mt-4 divide-y divide-slate-100">
+                {company.departments.map((d) => (
+                  <li key={d.email}>
+                    <a href={`mailto:${d.email}`} className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 py-3">
+                      <span className="text-sm text-slate-600">{L(d.name, lang)}</span>
+                      <span className="text-[15px] font-semibold text-[#022B47] transition-colors group-hover:text-[#EF8616]" dir="ltr">
+                        {d.email}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-6">
               <span className="block text-xs font-semibold uppercase tracking-label text-slate-500">{ar ? 'تابعنا' : 'Follow us'}</span>
               <div className="mt-4 flex flex-wrap gap-3">
