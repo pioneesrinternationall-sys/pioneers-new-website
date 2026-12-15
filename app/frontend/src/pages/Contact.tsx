@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone, MessageCircle, Send, CheckCircle2, Clock } from 'lucide-react';
+import { Mail, MapPin, Phone, MessageCircle, Send, CheckCircle2, Clock, Linkedin, Instagram, Facebook } from 'lucide-react';
 import { toast } from 'sonner';
 import Layout from '@/components/Layout';
 import { useI18n } from '@/lib/i18n';
@@ -108,6 +108,27 @@ const Contact: React.FC = () => {
                 </span>
               </a>
             ))}
+            <div className="rounded-3xl border border-slate-200 bg-white p-6">
+              <span className="block text-xs font-semibold uppercase tracking-label text-slate-500">{ar ? 'تابعنا' : 'Follow us'}</span>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {[
+                  { href: company.social.linkedin, icon: Linkedin, label: 'LinkedIn' },
+                  { href: company.social.instagram, icon: Instagram, label: 'Instagram' },
+                  { href: company.social.facebook, icon: Facebook, label: 'Facebook' },
+                ].map(({ href, icon: Icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold text-[#022B47] transition-colors hover:border-[#014068] hover:bg-[#014068] hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-6">
               <div className="font-display font-bold text-[#022B47]">{ar ? 'تعرّف علينا أكثر' : 'Get to know us'}</div>
               <p className="mt-1 text-sm text-slate-600">{ar ? 'حمّل الملف التعريفي لرواد الفكر.' : 'Download the Pioneers company profile.'}</p>
