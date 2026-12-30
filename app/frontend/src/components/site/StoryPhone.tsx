@@ -11,13 +11,20 @@ const STORY_SLUGS = [
   'panorama-certificate',
   'alhaffer-certificate',
   'education-centre-2',
-  'iso9001-handover-1',
-  'certificate-handover-3',
+  'blueray-certificate',
   'certificate-handover-4',
+  'esnad-signing',
   'certificate-handover-5',
   'appreciation-plaque',
   'partnership-handshake',
 ];
+
+/** Wide photos get a taller crop made for the phone screen. */
+const STORY_CROPS: Record<string, string> = {
+  'blueray-certificate': 'blueray-certificate-story',
+  'esnad-signing': 'esnad-signing-story',
+};
+const storySrc = (slug: string) => `/projects/${STORY_CROPS[slug] ?? slug}.webp`;
 
 export const stories: ProjectPhoto[] = STORY_SLUGS.map((s) => projects.find((p) => p.slug === s)).filter(
   (p): p is ProjectPhoto => Boolean(p),
@@ -95,7 +102,7 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
   // Warm the next photo so the switch is instant.
   useEffect(() => {
     const img = new Image();
-    img.src = `/projects/${stories[(index + 1) % stories.length].slug}.webp`;
+    img.src = storySrc(stories[(index + 1) % stories.length].slug);
   }, [index]);
 
   const onTap = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -146,7 +153,7 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
         >
           {stories.map((s, i) => {
             const load = i === index || i === (index + 1) % stories.length || i === 0;
-            const src = load ? `/projects/${s.slug}.webp` : undefined;
+            const src = load ? storySrc(s.slug) : undefined;
             return (
               <div
                 key={s.slug}
@@ -196,7 +203,9 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
               <span className="flex items-center gap-1 text-[13px] font-semibold text-white" dir="ltr">
                 pioneers_consulting <BadgeCheck className="h-3.5 w-3.5 text-[#FFB460]" aria-hidden="true" />
               </span>
-              <span className="block text-[11px] text-white/75">{ar ? 'تسليم شهادة' : 'Certificate handover'}</span>
+              <span className="block text-[11px] text-white/75">
+                {story.category === 'certification' ? (ar ? 'تسليم شهادة' : 'Certificate handover') : ar ? 'شراكة' : 'Partnership'}
+              </span>
             </span>
             <button
               type="button"
@@ -218,7 +227,7 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
             <div className="mt-4 flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur">
                 <BadgeCheck className="h-3.5 w-3.5 text-[#FFB460]" aria-hidden="true" />
-                {ar ? 'شهادة معتمدة' : 'Certified'}
+                {story.category === 'certification' ? (ar ? 'شهادة معتمدة' : 'Certified') : ar ? 'شراكة نجاح' : 'Partnership'}
               </span>
               <span className="text-[11px] text-white/70" dir="ltr">
                 {index + 1} / {stories.length}
