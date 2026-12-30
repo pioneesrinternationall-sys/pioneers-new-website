@@ -8,6 +8,7 @@ import { StatsBand, Divisions, IsoProcess, DigitalShowcase, WhyPioneers } from '
 import ClientMarquee from '@/components/site/ClientMarquee';
 import ProjectGallery from '@/components/site/ProjectGallery';
 import StoryPhone from '@/components/site/StoryPhone';
+import Platforms from '@/components/site/Platforms';
 import { CompanyOverview } from '@/components/site/more';
 import { ThanksLetter, Accreditations, ProfileDownload } from '@/components/site/profile';
 import { ReadinessBand } from '@/components/site/resources';
@@ -128,6 +129,7 @@ const Index: React.FC = () => {
       <IsoProcess />
       <ReadinessBand />
       <DigitalShowcase />
+      <Platforms tone="mist" />
 
       {/* ═════════ SUCCESS STORIES ═════════ */}
       <section className="py-24 sm:py-32">

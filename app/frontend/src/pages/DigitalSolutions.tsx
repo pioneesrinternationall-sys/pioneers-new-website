@@ -7,6 +7,7 @@ import { digitalServices } from '@/data/services';
 import { Reveal, SectionHeading, CtaLink } from '@/components/site/primitives';
 import { PageHero, ContactBand } from '@/components/site/sections';
 import { StrategyDashboard, EducationMock, DevicesMock } from '@/components/site/PlatformMockups';
+import Platforms from '@/components/site/Platforms';
 
 const AppMock: React.FC = () => (
   <div className="glass-dark mx-auto max-w-sm rounded-[2rem] p-4" dir="ltr" aria-hidden="true">
@@ -135,8 +136,11 @@ const DigitalSolutions: React.FC = () => {
         </div>
       </section>
 
+      {/* Our own live platforms */}
+      <Platforms />
+
       {/* Services */}
-      <section className="py-24 sm:py-28">
+      <section className="bg-[#F3F6F9] py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={ar ? 'ما نبنيه' : 'What we build'}
