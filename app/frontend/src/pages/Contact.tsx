@@ -4,13 +4,15 @@ import { toast } from 'sonner';
 import Layout from '@/components/Layout';
 import { useI18n } from '@/lib/i18n';
 import { company, L } from '@/data/company';
-import { serviceGroups } from '@/data/services';
+import { getQueryParam } from '@/lib/query';
+import { serviceGroups, services } from '@/data/services';
 import { Reveal } from '@/components/site/primitives';
 import { PageHero } from '@/components/site/sections';
 import { ProfileDownload } from '@/components/site/profile';
 import { track } from '@/lib/analytics';
 
 const empty = { name: '', email: '', phone: '', company: '', service_interest: '', message: '' };
+const knownService = (id: string) => (id === 'other' || services.some((s) => s.id === id) ? id : '');
 
 const Field: React.FC<{ label: string; htmlFor: string; children: React.ReactNode; required?: boolean }> = ({ label, htmlFor, children, required }) => (
   <div>
@@ -28,7 +30,7 @@ const inputCls =
 const Contact: React.FC = () => {
   const { lang } = useI18n();
   const ar = lang === 'ar';
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState(() => ({ ...empty, service_interest: knownService(getQueryParam('service')) }));
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState('');

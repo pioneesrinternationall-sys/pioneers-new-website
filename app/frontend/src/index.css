@@ -239,7 +239,13 @@
 .animate-fade-in { animation: fade-in 0.25s ease-out both; }
 .animate-zoom-in { animation: zoom-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
+/* heading blur-in (section titles come into focus as they appear) */
+.reveal h2 { filter: blur(12px); transition: filter 1.1s cubic-bezier(.2,.8,.2,1), letter-spacing 1.1s cubic-bezier(.2,.8,.2,1); }
+[dir='ltr'] .reveal h2 { letter-spacing: 0.04em; }
+.reveal.reveal-in h2 { filter: none; letter-spacing: normal; }
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal h2 { filter: none; transition: none; letter-spacing: normal; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .img-reveal img { transform: none; transition: none; }

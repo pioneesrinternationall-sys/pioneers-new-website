@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { getQueryParam } from '@/lib/query';
 import { Check, RotateCcw, MessageCircle } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { useI18n } from '@/lib/i18n';
@@ -13,7 +14,10 @@ type Answer = 0 | 1 | 2;
 const Readiness: React.FC = () => {
   const { lang } = useI18n();
   const ar = lang === 'ar';
-  const [sector, setSector] = useState<string>('');
+  const [sector, setSector] = useState<string>(() => {
+    const q = getQueryParam('sector');
+    return readinessSectors.some((s) => s.id === q) ? q : '';
+  });
   const [answers, setAnswers] = useState<(Answer | null)[]>(() => readinessQuestions.map(() => null));
   const [done, setDone] = useState(false);
 
