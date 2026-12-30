@@ -57,6 +57,10 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
   const reduced = usePrefersReducedMotion();
 
   const [index, setIndex] = useState(0);
+  // 3D tilt: a resting angle, and it leans toward the cursor on desktops.
+  const restY = ar ? 7 : -7;
+  const [tilt, setTilt] = useState({ x: 3, y: restY });
+  const [hovering, setHovering] = useState(false);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -80,6 +84,28 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
   }, []);
 
   const running = visible && !paused && !reduced;
+
+  useEffect(() => {
+    setTilt({ x: 3, y: restY });
+    if (reduced || !visible || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let raf = 0;
+    const onMove = (e: MouseEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = phoneRef.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+        setTilt({ x: 3 - dy * 7, y: restY * 0.4 + dx * 12 });
+      });
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', onMove);
+    };
+  }, [reduced, visible, restY]);
 
   useEffect(() => {
     if (!running) return;
@@ -134,7 +160,22 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
           tone === 'dark' ? 'bg-[radial-gradient(closest-side,rgba(253,157,53,0.22),transparent)]' : 'bg-[radial-gradient(closest-side,rgba(1,64,104,0.18),transparent)]'
         }`}
       />
-      <div ref={phoneRef} className={`relative w-[270px] rounded-[3.1rem] bg-[#0B1622] p-[11px] sm:w-[300px] ${frameShadow}`}>
+      <div className={reduced ? '' : 'animate-phone-float'}>
+      <div style={{ perspective: '1400px' }}>
+      <div
+        ref={phoneRef}
+        className={`relative w-[270px] rounded-[3.1rem] bg-[#0B1622] p-[11px] sm:w-[300px] ${frameShadow}`}
+        style={
+          reduced
+            ? undefined
+            : {
+                transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) ${hovering ? 'scale(1.02)' : ''}`,
+                transition: 'transform 600ms cubic-bezier(.2,.8,.2,1)',
+                transformStyle: 'preserve-3d',
+                willChange: 'transform',
+              }
+        }
+      >
         {/* side buttons */}
         <span className="absolute -start-[3px] top-28 h-12 w-[3px] rounded-s bg-[#1d2a38]" aria-hidden="true" />
         <span className="absolute -start-[3px] top-44 h-16 w-[3px] rounded-s bg-[#1d2a38]" aria-hidden="true" />
@@ -143,8 +184,14 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
         <div
           className="relative aspect-[9/19.3] cursor-pointer select-none overflow-hidden rounded-[2.5rem] bg-black outline-none focus-visible:ring-4 focus-visible:ring-[#FD9D35]/60"
           onClick={onTap}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={() => {
+            setPaused(true);
+            setHovering(true);
+          }}
+          onMouseLeave={() => {
+            setPaused(false);
+            setHovering(false);
+          }}
           onKeyDown={onKey}
           tabIndex={0}
           role="region"
@@ -170,7 +217,7 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
                   className="absolute inset-0 h-full w-full object-contain"
                   style={
                     i === index && !reduced
-                      ? { transform: `scale(${1 + progress * 0.03})`, transition: 'transform 120ms linear' }
+                      ? { transform: `scale(${1.07 - progress * 0.07})`, transition: 'transform 120ms linear' }
                       : undefined
                   }
                 />
@@ -234,7 +281,20 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
               </span>
             </div>
           </div>
+          {/* moving glare */}
+          {!reduced && (
+            <div
+              className="pointer-events-none absolute -inset-1/2 mix-blend-soft-light"
+              style={{
+                background: 'linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.55) 48%, transparent 60%)',
+                transform: `translateX(${tilt.y * 2.2}%) translateY(${-tilt.x * 1.5}%)`,
+                transition: 'transform 600ms cubic-bezier(.2,.8,.2,1)',
+              }}
+            />
+          )}
         </div>
+      </div>
+      </div>
       </div>
     </div>
   );
