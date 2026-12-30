@@ -7,7 +7,7 @@ import { projects, type ProjectPhoto } from '@/data/projects';
 /** Portrait handover photos, in the order they play on the phone. */
 const STORY_SLUGS = [
   'medline-iso9001-1',
-  'alarabia-iso45001',
+  'iso9001-handover-2',
   'panorama-certificate',
   'alhaffer-certificate',
   'education-centre-2',
@@ -144,21 +144,32 @@ const StoryPhone: React.FC<Props> = ({ tone = 'light', className = '' }) => {
           aria-roledescription={ar ? 'عرض صور' : 'carousel'}
           aria-label={ar ? 'صور تسليم الشهادات' : 'Certificate handover photos'}
         >
-          {stories.map((s, i) => (
-            <img
-              key={s.slug}
-              src={i === index || i === (index + 1) % stories.length || i === 0 ? `/projects/${s.slug}.webp` : undefined}
-              alt={i === index ? `${s.client ? L(s.client, lang) + ' — ' : ''}${L(s.caption, lang)}` : ''}
-              aria-hidden={i !== index}
-              decoding="async"
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
-              style={
-                i === index && !reduced
-                  ? { transform: `scale(${1.04 + progress * 0.06})`, transition: 'opacity 700ms, transform 120ms linear' }
-                  : { transform: 'scale(1.04)' }
-              }
-            />
-          ))}
+          {stories.map((s, i) => {
+            const load = i === index || i === (index + 1) % stories.length || i === 0;
+            const src = load ? `/projects/${s.slug}.webp` : undefined;
+            return (
+              <div
+                key={s.slug}
+                aria-hidden={i !== index}
+                className={`absolute inset-0 transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
+              >
+                {/* blurred copy fills the tall screen */}
+                <img src={src} alt="" decoding="async" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl brightness-[0.55]" />
+                {/* the whole photo, uncropped */}
+                <img
+                  src={src}
+                  alt={i === index ? `${s.client ? L(s.client, lang) + ' — ' : ''}${L(s.caption, lang)}` : ''}
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-contain"
+                  style={
+                    i === index && !reduced
+                      ? { transform: `scale(${1 + progress * 0.03})`, transition: 'transform 120ms linear' }
+                      : undefined
+                  }
+                />
+              </div>
+            );
+          })}
 
           {/* top shade + dynamic island */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
