@@ -9,10 +9,9 @@ import { Reveal } from '@/components/site/primitives';
 const SLUGS = [
   'medline-iso9001-1',
   'panorama-certificate',
-  'alarabia-iso45001',
+  'alhaffer-certificate',
   'blueray-certificate',
   'asas-plast-iso9001',
-  'qasr-alhadla-certificate',
   'esnad-signing',
 ];
 const slides: ProjectPhoto[] = SLUGS.map((s) => projects.find((p) => p.slug === s)).filter((p): p is ProjectPhoto => Boolean(p?.client));
@@ -62,8 +61,8 @@ const FeaturedStories: React.FC = () => {
           </h2>
           <p className="max-w-md text-[15px] leading-relaxed text-slate-500">
             {ar
-              ? 'لحظات حقيقية مع عملاء وثقوا برواد الفكر، من المصانع والمطابع إلى شركات المقاولات والطاقة.'
-              : 'Real moments with clients who trusted Pioneers — from factories and printing presses to contracting and energy companies.'}
+              ? 'لحظات حقيقية مع عملاء وثقوا برواد الفكر، من المستلزمات الطبية والمطابع إلى المقاولات والصناعة والتكنولوجيا.'
+              : 'Real moments with clients who trusted Pioneers — from medical suppliers and printing presses to contracting, industry and technology.'}
           </p>
         </Reveal>
 
@@ -75,19 +74,26 @@ const FeaturedStories: React.FC = () => {
         >
           {/* image */}
           <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-slate-200 shadow-[0_40px_80px_-40px_rgba(1,29,49,0.5)]">
-            {slides.map((p, n) => (
-              <img
-                key={p.slug}
-                src={n === i || n === (i + 1) % slides.length ? `/projects/${p.slug}.webp` : undefined}
-                alt={n === i ? `${L(p.client!, lang)} — ${L(p.caption, lang)}` : ''}
-                aria-hidden={n !== i}
-                loading="lazy"
-                decoding="async"
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1200ms] ease-out ${
-                  n === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
-                }`}
-              />
-            ))}
+            {slides.map((p, n) => {
+              const src = n === i || n === (i + 1) % slides.length ? `/projects/${p.slug}.webp` : undefined;
+              return (
+                <div
+                  key={p.slug}
+                  aria-hidden={n !== i}
+                  className={`absolute inset-0 transition-all duration-[1200ms] ease-out ${n === i ? 'scale-100 opacity-100' : 'scale-105 opacity-0'}`}
+                >
+                  {/* blurred fill, then the whole photo on top so nothing is cut off */}
+                  <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-90" />
+                  <img
+                    src={src}
+                    alt={n === i ? `${L(p.client!, lang)} — ${L(p.caption, lang)}` : ''}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-contain"
+                  />
+                </div>
+              );
+            })}
           </div>
 
           {/* story */}
