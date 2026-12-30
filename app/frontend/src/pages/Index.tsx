@@ -66,8 +66,8 @@ const Index: React.FC = () => {
           <div className="relative mx-auto flex w-full max-w-lg flex-col items-center lg:max-w-none">
             <Reveal delay={120} className="relative">
               <StoryPhone tone="dark" />
-              <div className="absolute -bottom-14 left-1/2 hidden -translate-x-1/2 whitespace-nowrap sm:block">
-                <div className="animate-float flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-2xl">
+              <div className="absolute -bottom-16 -start-12 hidden whitespace-nowrap sm:block">
+                <div className="animate-float flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-2xl">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FD9D35] text-[#022B47]">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -77,8 +77,8 @@ const Index: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <div className="absolute -end-24 -top-7 hidden whitespace-nowrap sm:block">
-                <div className="animate-float-delayed flex items-center gap-3 rounded-2xl bg-[#014068] px-5 py-4 shadow-2xl ring-1 ring-white/10">
+              <div className="absolute -start-10 -top-9 hidden whitespace-nowrap sm:block">
+                <div className="animate-float-delayed flex items-center gap-3 rounded-2xl bg-[#014068] px-4 py-3 shadow-2xl ring-1 ring-white/15">
                   <Award className="h-5 w-5 text-[#FFB460]" aria-hidden="true" />
                   <span className="font-display text-[15px] font-bold text-white">{ar ? '+120 شركة' : '120+ companies'}</span>
                 </div>
