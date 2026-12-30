@@ -9,7 +9,7 @@ import ClientMarquee from '@/components/site/ClientMarquee';
 import StoryPhone from '@/components/site/StoryPhone';
 import Platforms from '@/components/site/Platforms';
 import FounderSpotlight from '@/components/site/FounderSpotlight';
-import ServiceFinder from '@/components/site/ServiceFinder';
+import HeroTrust from '@/components/site/HeroTrust';
 import FeaturedStories from '@/components/site/FeaturedStories';
 import { CompanyOverview } from '@/components/site/more';
 import { ThanksLetter, Accreditations, ProfileDownload } from '@/components/site/profile';
@@ -54,10 +54,10 @@ const Index: React.FC = () => {
               </p>
             </Reveal>
             <Reveal delay={240}>
-              <div className="mt-8">
-                <ServiceFinder />
+              <div className="mt-10">
+                <HeroTrust />
               </div>
-              <ProfileDownload variant="outline-light" className="mt-4 !border-0 !px-0 !py-1 text-[#FFB460] hover:!bg-transparent hover:underline" />
+              <ProfileDownload variant="outline-light" className="mt-6 !border-0 !px-0 !py-1 text-[#FFB460] hover:!bg-transparent hover:underline" />
             </Reveal>
           </div>
 

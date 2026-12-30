@@ -138,7 +138,7 @@ export const IsoProcess: React.FC<{ tone?: 'light' | 'mist' }> = ({ tone = 'mist
   const { lang } = useI18n();
   const ar = lang === 'ar';
   return (
-    <section className={`py-24 sm:py-28 ${tone === 'mist' ? 'bg-[#F4F7FA]' : ''}`}>
+    <section id="how-we-work" className={`scroll-mt-24 py-24 sm:py-28 ${tone === 'mist' ? 'bg-[#F4F7FA]' : ''}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={ar ? 'منهجية العمل' : 'Our delivery process'}
