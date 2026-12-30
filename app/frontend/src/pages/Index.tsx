@@ -2,16 +2,15 @@ import React from 'react';
 import { ShieldCheck, Award } from 'lucide-react';
 import Layout from '@/components/Layout';
 import { useI18n } from '@/lib/i18n';
-import { Reveal, SectionHeading, CtaLink, Eyebrow, GlobeArcs } from '@/components/site/primitives';
+import { Reveal, CtaLink, Eyebrow, GlobeArcs } from '@/components/site/primitives';
 import { ContactBand } from '@/components/site/sections';
 import { StatsBand, Divisions, IsoProcess, DigitalShowcase, WhyPioneers } from '@/components/site/blocks';
 import ClientMarquee from '@/components/site/ClientMarquee';
-import ProjectGallery from '@/components/site/ProjectGallery';
+import PhoneStories from '@/components/site/PhoneStories';
 import { CompanyOverview } from '@/components/site/more';
 import { ThanksLetter, Accreditations, ProfileDownload } from '@/components/site/profile';
 import { ReadinessBand } from '@/components/site/resources';
 import { clients } from '@/data/clients';
-import { projects } from '@/data/projects';
 
 const HeroPhoto: React.FC<{ src: string; alt: string; className?: string; delay?: number }> = ({ src, alt, className = '', delay = 0 }) => (
   <Reveal delay={delay} className={`img-reveal overflow-hidden rounded-3xl border border-white/15 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.7)] ${className}`}>
@@ -134,28 +133,8 @@ const Index: React.FC = () => {
       <ReadinessBand />
       <DigitalShowcase />
 
-      {/* ═════════ SUCCESS STORIES ═════════ */}
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow={ar ? 'من أعمالنا' : 'Our work'}
-            title={ar ? 'قصص نجاحنا وشراكاتنا مع العملاء' : 'Our Success Stories & Client Partnerships'}
-            desc={
-              ar
-                ? 'لحظات حقيقية من تسليم الشهادات وتوقيع الاتفاقيات والزيارات الميدانية مع عملائنا.'
-                : 'Real moments from certificate handovers, agreement signings and site visits with our clients.'
-            }
-          />
-          <div className="mt-14">
-            <ProjectGallery featuredOnly showFilters={false} />
-          </div>
-          <Reveal className="mt-6 text-center">
-            <CtaLink to="/projects" variant="navy">
-              {ar ? `شاهد جميع الصور (${projects.length})` : `View all ${projects.length} photos`}
-            </CtaLink>
-          </Reveal>
-        </div>
-      </section>
+      {/* ═════════ SUCCESS STORIES (phone) ═════════ */}
+      <PhoneStories />
 
       <ThanksLetter />
       <Accreditations tone="mist" />
