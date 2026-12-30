@@ -9,6 +9,7 @@ import ClientMarquee from '@/components/site/ClientMarquee';
 import ProjectGallery from '@/components/site/ProjectGallery';
 import StoryPhone from '@/components/site/StoryPhone';
 import Platforms from '@/components/site/Platforms';
+import FounderSpotlight from '@/components/site/FounderSpotlight';
 import { CompanyOverview } from '@/components/site/more';
 import { ThanksLetter, Accreditations, ProfileDownload } from '@/components/site/profile';
 import { ReadinessBand } from '@/components/site/resources';
@@ -125,6 +126,7 @@ const Index: React.FC = () => {
       </section>
 
       <CompanyOverview />
+      <FounderSpotlight />
       <Divisions />
       <IsoProcess />
       <ReadinessBand />
