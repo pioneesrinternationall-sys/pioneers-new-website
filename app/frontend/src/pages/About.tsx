@@ -19,7 +19,8 @@ import {
   PromiseBand,
   ProfileDownload,
 } from '@/components/site/profile';
-import { TeamSection, VideoInsights } from '@/components/site/resources';
+import { TeamSection } from '@/components/site/resources';
+import { VideoStrip } from '@/components/site/VideoBits';
 
 const About: React.FC = () => {
   const { lang } = useI18n();
@@ -52,7 +53,12 @@ const About: React.FC = () => {
       <CompanyStory />
       <FounderStory />
       <TeamSection />
-      <VideoInsights />
+      <VideoStrip
+        ids={['choose-consultant', 'exhibition']}
+        tone="mist"
+        eyebrow={{ en: 'In Dr. Wael’s words', ar: 'بكلمات د. وائل' }}
+        title={{ en: 'How we think, and where you’ve seen us', ar: 'كيف بنفكّر، ووين شفتونا' }}
+      />
 
       {/* Vision & mission */}
       <section className="py-24 sm:py-28">

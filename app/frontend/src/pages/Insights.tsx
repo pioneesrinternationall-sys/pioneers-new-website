@@ -6,7 +6,8 @@ import { L } from '@/data/company';
 import { articles } from '@/data/content';
 import { PageHero, ContactBand } from '@/components/site/sections';
 import { Reveal } from '@/components/site/primitives';
-import { VideoInsights, ReadinessBand } from '@/components/site/resources';
+import { ReadinessBand } from '@/components/site/resources';
+import { VideoLibrary } from '@/components/site/VideoBits';
 
 const Insights: React.FC = () => {
   const { lang } = useI18n();
@@ -41,7 +42,7 @@ const Insights: React.FC = () => {
         </div>
       </section>
 
-      <VideoInsights />
+      <VideoLibrary />
 
       {articles.map((a, i) => (
         <article key={a.id} id={a.id} className={`scroll-mt-24 py-16 sm:py-20 ${i % 2 === 0 ? 'bg-[#F4F7FA]' : ''}`}>

@@ -7,6 +7,7 @@ import { isoStandards } from '@/data/services';
 import { projects, projectSrc } from '@/data/projects';
 import { Reveal, SectionHeading, CtaLink, Eyebrow } from '@/components/site/primitives';
 import { PageHero, ContactBand } from '@/components/site/sections';
+import { VideoStrip } from '@/components/site/VideoBits';
 import { IsoProcess } from '@/components/site/blocks';
 import { ConsultingServicesGrid, CertificationAnnouncements } from '@/components/site/more';
 import { Accreditations, DisclaimerNote, ProfileDownload } from '@/components/site/profile';
@@ -144,7 +145,19 @@ const IsoConsulting: React.FC = () => {
       </section>
 
       <IsoProcess tone="light" />
-      <ConsultingServicesGrid tone="mist" />
+      <VideoStrip
+        ids={['iso-9001', 'need-iso']}
+        tone="mist"
+        eyebrow={{ en: 'Your ISO questions', ar: 'أسئلتك عن الأيزو' }}
+        title={{ en: 'Thinking about ISO? Start here', ar: 'بتفكر بالأيزو؟ ابدأ من هون' }}
+      />
+      <ConsultingServicesGrid />
+      <VideoStrip
+        ids={['consulting-cost', 'before-invest']}
+        tone="mist"
+        eyebrow={{ en: 'Before you decide', ar: 'قبل ما تقرّر' }}
+        title={{ en: 'Is consulting worth it?', ar: 'هل الاستشارة بتستاهل؟' }}
+      />
       <ReadinessBand />
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">

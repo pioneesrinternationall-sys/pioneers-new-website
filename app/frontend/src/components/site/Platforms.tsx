@@ -4,6 +4,7 @@ import { useI18n } from '@/lib/i18n';
 import { L } from '@/data/company';
 import { platforms, type Platform } from '@/data/platforms';
 import { Reveal, SectionHeading } from '@/components/site/primitives';
+import { VideoChip } from '@/components/site/VideoBits';
 
 const statusStyle: Record<Platform['statusTone'], string> = {
   live: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
@@ -68,6 +69,11 @@ const PlatformText: React.FC<{ p: Platform; lang: 'en' | 'ar'; large?: boolean }
         </span>
       ))}
     </div>
+    {p.slug === 'jadwa' && (
+      <div className="mt-6">
+        <VideoChip id="before-invest" />
+      </div>
+    )}
     <a
       href={p.url}
       target="_blank"

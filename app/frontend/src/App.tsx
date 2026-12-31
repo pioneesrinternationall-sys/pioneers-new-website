@@ -3,6 +3,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { I18nProvider } from '@/lib/i18n';
+import { VideoPlayerProvider } from '@/components/site/VideoBits';
 import Index from './pages/Index';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -51,7 +52,9 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <BrowserRouter>
-          <AppRoutes />
+          <VideoPlayerProvider>
+            <AppRoutes />
+          </VideoPlayerProvider>
         </BrowserRouter>
       </TooltipProvider>
     </I18nProvider>
