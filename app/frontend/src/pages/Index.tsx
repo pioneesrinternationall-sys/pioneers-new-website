@@ -9,6 +9,8 @@ import ClientMarquee from '@/components/site/ClientMarquee';
 import StoryPhone from '@/components/site/StoryPhone';
 import Platforms from '@/components/site/Platforms';
 import FounderSpotlight from '@/components/site/FounderSpotlight';
+import AskDrWael from '@/components/site/AskDrWael';
+import HeroVideoMosaic from '@/components/site/HeroVideoMosaic';
 import HeroTrust from '@/components/site/HeroTrust';
 import FeaturedStories from '@/components/site/FeaturedStories';
 import { CompanyOverview } from '@/components/site/more';
@@ -25,6 +27,7 @@ const Index: React.FC = () => {
     <Layout>
       {/* ═════════ HERO ═════════ */}
       <section className="bg-brand-hero relative isolate overflow-hidden pb-32 pt-32 sm:pt-40 lg:pb-40">
+        <HeroVideoMosaic />
         <div className="grid-lines absolute inset-0 -z-10" aria-hidden="true" />
         <GlobeArcs className="pointer-events-none absolute -end-40 top-10 -z-10 h-[46rem] w-[46rem] opacity-60" />
 
@@ -125,6 +128,7 @@ const Index: React.FC = () => {
 
       <CompanyOverview />
       <FounderSpotlight />
+      <AskDrWael />
       <Divisions />
       <IsoProcess />
       <ReadinessBand />

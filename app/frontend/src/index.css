@@ -175,6 +175,9 @@
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .animate-float { animation: float 7s ease-in-out infinite; }
 .animate-float-delayed { animation: float 7s ease-in-out 2s infinite; }
+@keyframes eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+@keyframes hero-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8%); } }
+.hero-video-drift { animation: hero-drift 24s ease-in-out infinite; }
 @keyframes phone-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 .animate-phone-float { animation: phone-float 6s ease-in-out infinite; }
 
@@ -249,7 +252,7 @@
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .img-reveal img { transform: none; transition: none; }
-  .marquee-track, .animate-float, .animate-float-delayed, .animate-phone-float, .animate-spin-slow, .animate-spin-slower,
+  .marquee-track, .animate-float, .animate-float-delayed, .animate-phone-float, .hero-video-drift, .animate-spin-slow, .animate-spin-slower,
   .grow-bar, .draw-line, .animate-fade-in, .animate-zoom-in { animation: none !important; }
   .draw-line { stroke-dashoffset: 0; }
 }
