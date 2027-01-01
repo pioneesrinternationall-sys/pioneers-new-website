@@ -10,7 +10,8 @@ const HeroVideoMosaic: React.FC = () => {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reduced || saveData) return;
+    const small = !window.matchMedia('(min-width: 768px)').matches; // phones: skip, it shows small behind the phone mockup
+    if (reduced || saveData || small) return;
     setOn(true);
   }, []);
 
